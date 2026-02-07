@@ -20,5 +20,5 @@ stages:
         SourcePath: '/firstfile'
         azureSubscription: 'obd-service'
         Destination: 'AzureBlob'
-        storage: '$(storage-account'
+        storage: '$(storage-account)'
         ContainerName: '$(container)'
