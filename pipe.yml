@@ -1,0 +1,10 @@
+trigger: none
+agent:
+- name: obd-agent
+stages:
+    stage:
+    jobs:
+    displayName:
+    - job:
+        task: 
+ 
