@@ -2,6 +2,8 @@ trigger: none
 
 pool:
   name: obd-agent
+variables:
+- group: 'key-vault'
 
 stages:
 - stage: filecopy
