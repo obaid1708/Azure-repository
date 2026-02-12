@@ -1,0 +1,10 @@
+trigger: none
+
+pool:
+  - name:obd-agent
+stages
+- stage:
+    jobs:
+    - job:
+      - task:
+        
