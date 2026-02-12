@@ -1,10 +1,10 @@
 trigger: none
 
 pool:
-  name: <your pool name>
+  name: obd-agent
 
 stages:
-- stage: CopyToDevEnv
+- stage: filecopy
   displayName: Copy file to Dev Environment
   jobs:
   - job: AzureBlobCopyJob
@@ -14,7 +14,7 @@ stages:
       displayName: uploadfile
       inputs:
         SourcePath: 'firstfile'
-        azureSubscription: 'obdservice'
+        azureSubscription: 'obd-service'
         Destination: 'AzureBlob'
-        storage: '$(obd'
-        ContainerName: '<container name>'
+        storage: '$(storageaccount)'
+        ContainerName: '$(container)'
