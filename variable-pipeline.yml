@@ -1,0 +1,17 @@
+trigger: none
+pool:
+  name: obd-agent
+variables:
+  stg-ac: 'obdstg'
+stages:
+- stage: copyblob
+  jobs: 
+  - job: copystorage
+    steps:
+    - task
+      inputs:
+        SourcePath: 'firstfile'
+        azureSubscription: 'obd-service'
+        Destination: 'AzureBlob'
+        storage: $(stg-ac)
+        ContainerName: 'obdcont'
