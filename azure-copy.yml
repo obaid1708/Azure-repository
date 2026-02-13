@@ -1,12 +1,13 @@
-triggers:none
+trigger: none
 pool:
-- name: obd-agent
+    name: obd-agent
 stages:
-- stage:
-    jobs:
-    - job:
-        task: AzureFileCopy@6
-            inputs:
+- stage: Copytoblob
+  jobs: 
+  - job: Copyfiles
+    steps:
+    - task: AzureFileCopy@6
+      inputs:
             SourcePath: 'firstfile'
             azureSubscription: 'obd-service'
             Destination: 'AzureBlob'
