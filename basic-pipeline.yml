@@ -1,6 +1,6 @@
 
-trigger:
-- main
+trigger: none
+# - main
 
 pool:
   name: obd-agent
