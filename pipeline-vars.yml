@@ -1,7 +1,7 @@
 trigger: none
-agent:
+pool:
   name: obd-agent
-variable: 
+variables: 
   stg: 'obdstg'
 stages:
 - stage: copyblob
