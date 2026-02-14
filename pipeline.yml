@@ -1,24 +1,12 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
-
 trigger: none
+
 pool:
-  name: obd-agent
-  
-stages:
-- stage: Copytoaccount
-  displayName: Copy file to Dev Environment
-  jobs:
-  - job: AzureBlobCopyJob
-    displayName: Copy file to Azure Blob Storage
-    steps:
-    - task: AzureFileCopy@6
-      displayName: Upload file to Azure Blob Storage
-      inputs:
-        SourcePath: '/firstfile'
-        azureSubscription: 'obd-service'
-        Destination: 'AzureBlob'
-        storage: '$(storage-account)'
-        ContainerName: '$(container)'
+  name: 'obd-agent'
+
+steps:
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: '$(Build.SourcesDirectory)/<your folder name in repo for which you want to generate artifact>'
+    artifact: 'deploy-files'
+  # here deploy-files is articat name which is user defined
+    publishLocation: 'pipeline'
