@@ -8,8 +8,9 @@ stages:
     steps:
     - task: AzureFileCopy@6
       inputs:
-      azureSubscription: 'obd-service'
-      Source: firstfile
-      Storage: $(storage)
-      Container: $(container)
-      Destination: 'AzureBlob'
+        azureSubscription: 'obd-service'
+        Destination: 'AzureBlob'
+        SourcePath: firstfile
+        Storage: $(storage)
+        ContainerName: $(container)
+      
