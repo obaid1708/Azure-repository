@@ -1,7 +1,0 @@
-trigger: none
-pool:
-  - obd-agent
-jobs:
-  -job:
-    task:
-
