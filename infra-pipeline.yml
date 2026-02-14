@@ -4,16 +4,16 @@ pool:
   name: 'obd-agent'
 
 variables:
-  tVersion: '1.6.6'
+  terraformVersion: '1.6.6'
   azureServiceConnection: 'obd-service'
   backendResourceGroup: 'obaid-rg'
-  backendStorageAccount: 'obd-stg'
-  backendContainer: 'obdcont'
-  backendKey: 'infra.tfstate'
+  backendStorageAccount: 'obdstg'
+  backendContainer: 'terraformcstate'
+  backendKey: 'storage-infra.tfstate'
 
 stages:
 
-- stage: Init
+- stage: Terraform_Init
   displayName: Terraform Init
   jobs:
   - job: Init
@@ -21,7 +21,7 @@ stages:
     - task: TerraformInstaller@1
       displayName: Install Terraform
       inputs:
-        terraformVersion: $(tVersion)
+        terraformVersion: $(terraformVersion)
 
     - task: TerraformTaskV4@4
       displayName: Terraform Init
