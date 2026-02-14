@@ -1,0 +1,18 @@
+trigger: none
+schedules:
+# 4 PM IST = 10:30 AM UTC
+- cron: '30 10 * * *'
+pool: 
+  name: obd-agent
+stages:
+- stage: scheduler-copy
+  jobs:
+  - job: scheduler-job
+    - steps:
+      - task: AzureFileCopy@6
+        inputs:
+          azureSubscription: 'obd-service'
+          SourceFile: 'firstfile'
+          Destination: 'AzureBlob'
+          Storage: 'obdstg'
+          ContainerName: 'obdcont'
