@@ -1,4 +1,4 @@
 environment = "dev"
-resource_group_name      = "obaid-rg"
+resource_group_name      = "obaidrg"
 location                 = "westus"
-storage_account_name     = "obaidstorage"
+storage_account_name     = "obdstog"
