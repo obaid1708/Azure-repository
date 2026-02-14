@@ -12,6 +12,6 @@ stages:
       inputs:
         SourcePath: firstfile
         azureSubscription: 'obd-service'
-        Destincation: AzureBlob
-        storage: $(obdstg)
+        Destination: AzureBlob
+        storage: $(stg)
         ContainerName: $(cont)
