@@ -1,6 +1,8 @@
 trigger: none
 pool:
   name: obd-agent
+variables:
+- group: y-stg-details
 stages:
 - stage: stage1
   jobs:
