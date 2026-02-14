@@ -1,7 +1,6 @@
 
 data "azurerm_resource_group" "obaid" {
   name     = var.resource_group_name
-  location = var.location
 }
 
 resource "azurerm_storage_account" "obdstorage" {
