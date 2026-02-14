@@ -6,7 +6,7 @@ pool:
 steps:
 - task: PublishPipelineArtifact@1
   inputs:
-    targetPath: '$(Build.SourcesDirectory)/<your folder name in repo for which you want to generate artifact>'
+    targetPath: '$(Build.SourcesDirectory)/artifacts'
     artifact: 'deploy-files'
   # here deploy-files is articat name which is user defined
     publishLocation: 'pipeline'
