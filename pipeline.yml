@@ -1,12 +1,17 @@
-trigger: none
-
+---
+trigger:
+  branches:
+    include:
+      - terraform123
+pr:
+  branches:
+    include:
+      - terraform123
 pool:
-  name: 'obd-agent'
-
+  name: salimAP
 steps:
-- task: PublishPipelineArtifact@1
-  inputs:
-    targetPath: '$(Build.SourcesDirectory)/artifacts'
-    artifact: 'deploy-artifacts'
-  # here deploy-files is articat name which is user defined
-    publishLocation: 'pipeline'
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: $(Build.SourcesDirectory)/Artifact-folder
+      artifact: deploy-files
+      publishLocation: pipeline
