@@ -6,12 +6,12 @@ trigger:
 pr:
   branches:
     include:
-      - terraform123
+      - test-on-dev
 pool:
-  name: salimAP
+  name: obd-agent
 steps:
   - task: PublishPipelineArtifact@1
     inputs:
-      targetPath: $(Build.SourcesDirectory)/Artifact-folder
+      targetPath: $(Build.SourcesDirectory)/artifacts
       artifact: deploy-files
       publishLocation: pipeline
