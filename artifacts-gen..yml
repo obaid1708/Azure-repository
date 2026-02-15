@@ -1,0 +1,12 @@
+trigger: none
+
+pool:
+  name: 'obd-agent'
+
+steps:
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: '$(Build.SourcesDirectory)/artifacts'
+    artifact: 'deploy-artifacts'
+  # here deploy-files is articat name which is user defined
+    publishLocation: 'pipeline'
