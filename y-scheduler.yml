@@ -1,11 +1,11 @@
 trigger: none
 pool: 
   name: obd-agent
-schedules:
-- cron: '40 10 * * *'
-  branches:
-    include:
-      - main
+# schedules:
+# - cron: '40 10 * * *'
+#   branches:
+#     include:
+#       - main
 
 stages:
 - stage: schedulercopy
