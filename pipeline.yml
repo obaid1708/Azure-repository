@@ -2,7 +2,7 @@
 trigger:
   branches:
     include:
-      - terraform123
+      - test-on-dev
 pr:
   branches:
     include:
