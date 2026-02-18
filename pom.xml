@@ -15,15 +15,15 @@
 
     <!-- Azure Artifacts Repository (for downloading dependencies) -->
     <repositories>
-        <repository>
-            <id>feed1</id>
-            <url>https://pkgs.dev.azure.com/radhakaug22/batch12/_packaging/feed1/maven/v1</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
+    <repository>
+        <id>obd-feed</id>
+        <url>https://pkgs.dev.azure.com/shaikobaidullah17/obd-project/_packaging/obd-feed/maven/v1</url>
+        <releases>
+            <enabled>true</enabled>
+        </releases>
+        <snapshots>
+            <enabled>true</enabled>
+        </snapshots>
         </repository>
     </repositories>
 
@@ -62,8 +62,8 @@
     <!-- Required for mvn deploy (Publishing to Azure Artifacts) -->
     <distributionManagement>
         <repository>
-            <id>feed1</id>
-            <url>https://pkgs.dev.azure.com/radhakaug22/batch12/_packaging/feed1/maven/v1</url>
+           <id>obd-feed</id>
+           <url>https://pkgs.dev.azure.com/shaikobaidullah17/obd-project/_packaging/obd-feed/maven/v1</url>
         </repository>
     </distributionManagement>
 
