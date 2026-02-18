@@ -1,0 +1,24 @@
+trigger: none
+
+pool:
+  name: 'batch12-pool'
+
+steps:
+
+# Just verify Java version (optional but helpful)
+- script: java -version
+  displayName: 'Check Java Version'
+
+# Build with Maven
+- task: Maven@3
+  inputs:
+    mavenPomFile: 'pom.xml'
+    goals: 'clean package'
+    publishJUnitResults: false
+
+# Publish the generated jar
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(System.DefaultWorkingDirectory)/target'
+    ArtifactName: 'drop'
+    publishLocation: 'Container'
