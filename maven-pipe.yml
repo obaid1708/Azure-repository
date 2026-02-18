@@ -22,3 +22,9 @@ steps:
     PathtoPublish: '$(System.DefaultWorkingDirectory)/target'
     ArtifactName: 'drop'
     publishLocation: 'Container'
+- task : MavenAuthenticate@0
+  inputs:
+    artifactsFeed : 'obd-feed'
+- task : Maven@3
+  inputs:
+    goals: 'clean deploy'
