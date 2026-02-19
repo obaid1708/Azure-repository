@@ -1,30 +1,61 @@
 trigger: none
 
 pool:
-  name: obd-agent
+  name: 'obd-agent'
 
 steps:
 
-# Just verify Java version (optional but helpful)
+# Authenticate to Azure Artifacts feed
+- task: MavenAuthenticate@0
+  inputs:
+    artifactsFeeds: 'obd-feed'
+
+# Verify Java version (optional)
 - script: java -version
   displayName: 'Check Java Version'
 
-# Build with Maven
+# Build and Deploy to Azure Artifacts
 - task: Maven@3
   inputs:
     mavenPomFile: 'pom.xml'
-    goals: 'clean package'
+    goals: 'clean deploy'
     publishJUnitResults: false
 
-# Publish the generated jar
+# Optional: Publish jar as pipeline artifact
 - task: PublishBuildArtifacts@1
   inputs:
     PathtoPublish: '$(System.DefaultWorkingDirectory)/target'
     ArtifactName: 'drop'
     publishLocation: 'Container'
-- task : MavenAuthenticate@0
-  inputs:
-    artifactsFeed : 'obd-feed'
-- task : Maven@3
-  inputs:
-    goals: 'clean deploy'
+
+
+# trigger: none
+
+# pool:
+#   name: obd-agent
+
+# steps:
+
+# # Just verify Java version (optional but helpful)
+# - script: java -version
+#   displayName: 'Check Java Version'
+
+# # Build with Maven
+# - task: Maven@3
+#   inputs:
+#     mavenPomFile: 'pom.xml'
+#     goals: 'clean package'
+#     publishJUnitResults: false
+
+# # Publish the generated jar
+# - task: PublishBuildArtifacts@1
+#   inputs:
+#     PathtoPublish: '$(System.DefaultWorkingDirectory)/target'
+#     ArtifactName: 'drop'
+#     publishLocation: 'Container'
+# - task : MavenAuthenticate@0
+#   inputs:
+#     artifactsFeed : 'obd-feed'
+# - task : Maven@3
+#   inputs:
+#     goals: 'clean deploy'
