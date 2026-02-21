@@ -5,13 +5,13 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>demo</groupId>
-    <artifactId>simple-app</artifactId>
+    <groupId>demo-obaid</groupId>
+    <artifactId>plain-app</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>simple-app</name>
-    <description>Simple Maven App deployed to Azure Artifacts</description>
+    <name>plain-app-demo</name>
+    <description>Simple Maven App</description>
 
     <!-- Azure Artifacts Repository (for downloading dependencies) -->
     <repositories>
